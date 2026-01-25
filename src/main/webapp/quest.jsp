@@ -416,10 +416,10 @@
 
     <!-- Ссылки  -->
     <div class="game-links">
-        <a href="quest?action=restart" class="game-link">
+        <a href="quest?action=restart" class="game-link confirm-restart">
             <i class="fas fa-redo"></i> Новая игра
         </a>
-        <a href="quest" class="game-link">
+        <a href="quest" class="game-link confirm-refresh">
             <i class="fas fa-sync"></i> Обновить
         </a>
         <a href="${pageContext.request.contextPath}/welcome?action=changePlayer" class="game-link" id="changePlayerBtn">
@@ -482,6 +482,24 @@
                 return true;
             });
         }
+        // Подтверждение для "Новая игра"
+        const restartButtons = document.querySelectorAll('.confirm-restart');
+        restartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Начать новую игру? Весь текущий прогресс будет потерян.')) {
+                    e.preventDefault();
+                }
+            });
+        });
+        // Подтверждение для "Обновить"
+        const refreshButtons = document.querySelectorAll('.confirm-refresh');
+        refreshButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Обновить страницу? Текущие изменения могут быть потеряны.')) {
+                    e.preventDefault();
+                }
+            });
+        });
     });
 </script>
 </body>

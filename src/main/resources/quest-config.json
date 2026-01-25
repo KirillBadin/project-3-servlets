@@ -1,0 +1,247 @@
+{
+  "steps": {
+    "start": {
+      "description": "Вы просыпаетесь в затемнённой комнате. Голова гудит, воспоминания смутны. Вы лежите на холодном каменном полу. Единственный источник света — тусклый луч из-под двери прямо перед вами. Слева, в стене, вы замечаете небольшое зарешеченное окно на уровне пола.",
+      "options": {
+        "Подойти и попробовать открыть дверь": "door_initial",
+        "Исследовать окно в стене": "window_initial",
+        "Осмотреться по сторонам в самой комнате": "inspect_room"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "door_initial": {
+      "description": "Дверь заперта, но неплотно притворена. В щель виден коридор, освещённый горящими факелами. На полу перед дверью лежит смятый клочок пергамента. На нём всего два слова: **\"Не кричи\"**. Вдалеке слышны неясные шаги.",
+      "options": {
+        "Тихо протиснуться в коридор и пойти НАЛЕВО": "hall_guarded",
+        "Тихо протиснуться в коридор и пойти НАПРАВО": "storage_room",
+        "Кричать о помощи": "bad_end_noise"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "window_initial": {
+      "description": "Подползая к окну, вы видите, что решетка шатается. За окном — сырая узкая каменная шахта, уходящая вверх. Рядом с окном, в пыли, вы нащупываете небольшой **ржавый ключ**.",
+      "options": {
+        "Попробовать оторвать решётку и лезть в шахту": "bad_end_shaft",
+        "Вернуться к двери (подобрать ключ)": "door_unlocked"
+      },
+      "requirements": null,
+      "effects": {
+        "Вернуться к двери (подобрать ключ)": "key"
+      },
+      "isEnd": false
+    },
+    "door_unlocked": {
+      "description": "Ключ подходит! Дверь тихо открывается. Вы в коридоре с факелами. Налево слышны шаги, направо — тишина.",
+      "options": {
+        "Пойти НАЛЕВО (слышны шаги)": "hall_guarded",
+        "Пойти НАПРАВО (тишина)": "storage_room"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "storage_room": {
+      "description": "Вы крадётесь по тёмному коридору. Он приводит к небольшой кладовой. На столе лежит связка старых ключей и горит **масляная лампа**. На стене нацарапано: \"Он боится света\".",
+      "options": {
+        "Взять лампу и вернуться к развилке": "corridor_with_lamp",
+        "Взять лампу и пойти дальше": "dark_tunnel",
+        "Проигнорировать лампу и пойти дальше": "dark_tunnel_no_lamp"
+      },
+      "requirements": null,
+      "effects": {
+        "Взять лампу и вернуться к развилке": "lamp",
+        "Взять лампу и пойти дальше": "lamp"
+      },
+      "isEnd": false
+    },
+    "inspect_room": {
+      "description": "Внимательно осмотрев комнату, вы находите под соломой старую **карту подземелья**. Теперь вы знаете планировку этого уровня.",
+      "options": {
+        "Идти к двери": "door_initial",
+        "Осмотреть окно внимательнее": "window_with_knowledge"
+      },
+      "requirements": null,
+      "effects": {
+        "Осмотреть окно внимательнее": "knowledge"
+      },
+      "isEnd": false
+    },
+    "window_with_knowledge": {
+      "description": "Благодаря карте вы понимаете, что шахта — это ловушка, ведущая в тупик. Но вы всё равно можете взять **ржавый ключ**, лежащий у окна.",
+      "options": {
+        "Вернуться к двери (я знаю о ловушке)": "door_unlocked_smart"
+      },
+      "requirements": null,
+      "effects": {
+        "Вернуться к двери (я знаю о ловушке)": "key"
+      },
+      "isEnd": false
+    },
+    "door_unlocked_smart": {
+      "description": "С картой в голове вы выходите в коридор. Вы знаете, что налево — страж, а направо — кладовая с полезными предметами.",
+      "options": {
+        "Пойти НАЛЕВО (я знаю о страже)": "hall_guarded_smart",
+        "Пойти НАПРАВО (я знаю о кладовой)": "storage_room"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "hall_guarded": {
+      "description": "Вы выходите в просторный зал. Посреди него на троне сидит спящий страж в ржавых доспехах. За его спиной виден выход — большая дубовая дверь. Страж крепко сжимает в руке сияющий **голубой кристалл**.",
+      "options": {
+        "Попробовать вытащить кристалл из руки стража": "bad_end_crystal",
+        "Обойти стража и попробовать открыть дверь": "final_door_no_key",
+        "Вернуться назад": "door_unlocked"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "hall_guarded_smart": {
+      "description": "Благодаря карте вы знаете о страже. На карте рядом с ним написано: \"Боится света\".",
+      "options": {
+        "Использовать знание о страже": "hall_guarded_prepared",
+        "Попробовать вытащить кристалл": "bad_end_crystal"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "hall_guarded_prepared": {
+      "description": "У вас есть лампа, и вы знаете, что страж боится света.",
+      "options": {
+        "Осветить лицо стража лампой": "hall_escape",
+        "Вернуться за лампой": "storage_room"
+      },
+      "requirements": {
+        "lamp": true
+      },
+      "effects": null,
+      "isEnd": false
+    },
+    "hall_escape": {
+      "description": "Вы ослепляете стража лампой и подбегаете к двери.",
+      "options": {
+        "Открыть дверь ключом": "good_end_freedom",
+        "Попытаться выбить дверь": "bad_end_caught"
+      },
+      "requirements": {
+        "key": true
+      },
+      "effects": null,
+      "isEnd": false
+    },
+    "final_door_no_key": {
+      "description": "Дверь заперта. Без ключа её не открыть.",
+      "options": {
+        "Попытаться выбить дверь": "bad_end_caught",
+        "Вернуться назад": "hall_guarded"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "corridor_with_lamp": {
+      "description": "С лампой в руках вы возвращаетесь на развилку.",
+      "options": {
+        "Пойти налево к стражу": "hall_guarded",
+        "Осветить стены лампой": "hidden_path"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "hidden_path": {
+      "description": "Свет лампы выхватывает из темноты скрытый проход в стене.",
+      "options": {
+        "Пройти по скрытому ходу": "good_end_secret"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "dark_tunnel": {
+      "description": "За дверью — абсолютно тёмный сырой туннель. Без света здесь опасно.",
+      "options": {
+        "Идти вперёд с лампой": "good_end_tunnel",
+        "Идти на ощупь": "bad_end_dark"
+      },
+      "requirements": {
+        "lamp": true
+      },
+      "effects": null,
+      "isEnd": false
+    },
+    "dark_tunnel_no_lamp": {
+      "description": "Без лампы в темноте не видно даже собственной руки.\nЭто кажется крайне неразумным решением.",
+      "options": {
+        "Вернуться в кладовую": "storage_room",
+        "Все равно идти вперёд": "bad_end_dark"
+      },
+      "requirements": null,
+      "effects": null,
+      "isEnd": false
+    },
+    "bad_end_noise": {
+      "description": "Из темноты появляется страж. Удар по голове — и вы теряете сознание.\n\n**Конец. Ваша любовь к шуму погубила вас.**",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "bad_end_shaft": {
+      "description": "Вы карабкаетесь по шахте, но камень под ногой обваливается...\n\n**Конец. Ваше восхождение было недолгим.**",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "bad_end_crystal": {
+      "description": "Кристалл выскальзывает из руки стража. Он просыпается, и его глаза вспыхивают красным светом!\n\n**Конец. Вы нашли источник силы, но не смогли им воспользоваться.**",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "bad_end_dark": {
+      "description": "Вы шагаете в темноту и проваливаетесь в яму.\n\n**Конец. Свет был бы полезен.**",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "bad_end_caught": {
+      "description": "Шум будит стража. Тяжёлая длань хватает вас...\n\n**Конец. Выход был так близок.**",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "good_end_freedom": {
+      "description": "Ключ поворачивается! Дверь открывается, впуская свежий ночной воздух.\n\n**Поздравляем! Вы сбежали благодаря находчивости и подобранным предметам.**\n\n*Путь: Ключ + Лампа + Знание*",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "good_end_tunnel": {
+      "description": "Лампа освещает путь. Туннель выводит вас к лестнице, ведущей на поверхность!\n\n**Поздравляем! Ваша осторожность (и лампа) спасли вас.**\n\n*Путь: Лампа*",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    },
+    "good_end_secret": {
+      "description": "Свет лампы показывает скрытую дверь. Вы выходите в старую часовню!\n\n**Поздравляем! Вы нашли тайный путь к спасению.**\n\n*Путь: Лампа + Внимательность*",
+      "options": {},
+      "requirements": null,
+      "effects": null,
+      "isEnd": true
+    }
+  }
+}
